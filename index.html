@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+   <title>Gourmet Menu & Ordering</title>
+   
+   <!-- Home Screen Icons -->
+   <link rel="apple-touch-icon" href="https://res.cloudinary.com/dktworpi8/image/upload/v1774727207/vzlig43uissa6jztjf0u.jpg">
+   <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dktworpi8/image/upload/v1774727207/vzlig43uissa6jztjf0u.jpg">
+   
+   <!-- Fonts -->
+   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+   
+   <style>
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           -webkit-tap-highlight-color: transparent;
+       }
+
+       :root {
+           --bg-deep: #0B4633;
+           --bg-card: #115742;
+           --gold: #E8D399;
+           --cream: #F4F4F4;
+           --shadow: rgba(0, 0, 0, 0.3);
+       }
+
+       html {
+           scroll-behavior: smooth;
+       }
+
+       body {
+           background-color: var(--bg-deep);
+           font-family: 'Lato', sans-serif;
+           color: var(--cream);
+           min-height: 100vh;
+           padding-bottom: 100px;
+           -webkit-font-smoothing: antialiased;
+       }
+
+       /* Header */
+       .header {
+           text-align: center;
+           padding: 15px 20px;
+           position: sticky;
+           top: 0;
+           background-color: var(--bg-deep);
+           z-index: 90;
+       }
+
+       .logo {
+           max-height: 50px;
+           width: auto;
+           display: inline-block;
+       }
+
+       /* Menu Banner */
+       .menu-banner {
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           gap: 20px;
+           padding: 20px;
+           margin-bottom: 10px;
+       }
+
+       .banner-image {
+           width: 70px;
+           height: 70px;
+           border-radius: 50%;
+           object-fit: cover;
+           border: 2px solid var(--gold);
+           flex-shrink: 0;
+       }
+
+       .banner-title {
+           font-family: 'Playfair Display', serif;
+           font-size: 2rem;
+           font-weight: 700;
+           color: var(--gold);
+           text-transform: uppercase;
+           letter-spacing: 2px;
+       }
+
+       /* Sticky Navigation */
+       .nav-container {
+           position: sticky;
+           top: 80px;
+           background-color: var(--bg-deep);
+           z-index: 80;
+           padding: 10px 0;
+           border-bottom: 1px solid rgba(232, 211, 153, 0.2);
+       }
+
+       .category-nav {
+           display: flex;
+           gap: 12px;
+           padding: 0 20px;
+           overflow-x: auto;
+           scrollbar-width: none;
+           -ms-overflow-style: none;
+           -webkit-overflow-scrolling: touch;
+       }
+
+       .category-nav::-webkit-scrollbar {
+           display: none;
+       }
+
+       .nav-btn {
+           flex-shrink: 0;
+           padding: 10px 20px;
+           border: 1px solid var(--gold);
+           background-color: transparent;
+           color: var(--gold);
+           font-family: 'Lato', sans-serif;
+           font-size: 0.85rem;
+           font-weight: 700;
+           text-transform: uppercase;
+           letter-spacing: 1px;
+           border-radius: 25px;
+           cursor: pointer;
+           transition: all 0.2s ease;
+           white-space: nowrap;
+           touch-action: manipulation;
+       }
+
+       .nav-btn:hover, .nav-btn:active {
+           background-color: rgba(232, 211, 153, 0.1);
+       }
+
+       .nav-btn.active {
+           background-color: var(--gold);
+           color: var(--bg-deep);
+       }
+
+       /* Menu Section */
+       .menu-section {
+           padding: 30px 20px;
+           scroll-margin-top: 160px;
+       }
+
+       .section-title {
+           font-family: 'Playfair Display', serif;
+           font-size: 1.5rem;
+           color: var(--gold);
+           margin-bottom: 20px;
+           text-transform: uppercase;
+           letter-spacing: 2px;
+           border-bottom: 1px solid rgba(232, 211, 153, 0.3);
+           padding-bottom: 10px;
+       }
+
+       /* Menu Items */
+       .menu-list {
+           display: flex;
+           flex-direction: column;
+           gap: 15px;
+       }
+
+       .menu-item {
+           background-color: var(--bg-card);
+           border-radius: 12px;
+           padding: 18px 20px;
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           border-bottom: 2px solid var(--gold);
+           box-shadow: 0 4px 15px var(--shadow);
+           transition: transform 0.15s ease;
+           will-change: transform;
+       }
+
+       .menu-item:active {
+           transform: scale(0.98);
+       }
+
+       .item-info {
+           flex: 1;
+           padding-right: 15px;
+           min-width: 0;
+       }
+
+       .item-name {
+           font-family: 'Playfair Display', serif;
+           font-size: 1.1rem;
+           color: var(--gold);
+           margin-bottom: 5px;
+           font-weight: 700;
+           word-wrap: break-word;
+       }
+
+       .item-desc {
+           font-size: 0.85rem;
+           color: rgba(244, 244, 244, 0.7);
+           line-height: 1.4;
+       }
+
+       .item-action {
+           display: flex;
+           align-items: center;
+           gap: 15px;
+           flex-shrink: 0;
+       }
+
+       .item-price {
+           font-size: 1.1rem;
+           font-weight: 700;
+           color: var(--cream);
+           font-family: 'Lato', sans-serif;
+           white-space: nowrap;
+       }
+
+       .add-btn {
+           width: 40px;
+           height: 40px;
+           border-radius: 50%;
+           background-color: var(--gold);
+           border: none;
+           color: var(--bg-deep);
+           font-size: 1.5rem;
+           font-weight: 700;
+           cursor: pointer;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           transition: all 0.15s ease;
+           box-shadow: 0 2px 8px rgba(232, 211, 153, 0.3);
+           touch-action: manipulation;
+           -webkit-touch-callout: none;
+           user-select: none;
+       }
+
+       .add-btn:hover {
+           transform: scale(1.1);
+           box-shadow: 0 4px 12px rgba(232, 211, 153, 0.5);
+       }
+
+       .add-btn:active {
+           transform: scale(0.9);
+       }
+
+       /* Floating Cart Button */
+       .cart-fab {
+           position: fixed;
+           bottom: 20px;
+           right: 20px;
+           background-color: var(--gold);
+           color: var(--bg-deep);
+           padding: 15px 25px;
+           border-radius: 50px;
+           display: flex;
+           align-items: center;
+           gap: 10px;
+           font-weight: 700;
+           font-size: 1rem;
+           box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+           cursor: pointer;
+           transition: all 0.2s ease;
+           z-index: 1000;
+           border: none;
+           font-family: 'Lato', sans-serif;
+           touch-action: manipulation;
+       }
+
+       .cart-fab:hover {
+           transform: translateY(-2px);
+           box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+       }
+
+       .cart-fab:active {
+           transform: translateY(0) scale(0.95);
+       }
+
+       .cart-fab.hidden {
+           transform: translateY(100px);
+           opacity: 0;
+       }
+
+       .cart-icon {
+           font-size: 1.3rem;
+       }
+
+       /* Modal Overlay */
+       .modal-overlay {
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background-color: rgba(0, 0, 0, 0.8);
+           display: flex;
+           align-items: flex-end;
+           justify-content: center;
+           z-index: 2000;
+           opacity: 0;
+           visibility: hidden;
+           transition: all 0.3s ease;
+       }
+
+       .modal-overlay.active {
+           opacity: 1;
+           visibility: visible;
+       }
+
+       .modal-content {
+           background-color: var(--bg-deep);
+           width: 100%;
+           max-height: 85vh;
+           border-radius: 20px 20px 0 0;
+           padding: 25px;
+           transform: translateY(100%);
+           transition: transform 0.3s ease;
+           overflow-y: auto;
+           -webkit-overflow-scrolling: touch;
+       }
+
+       .modal-overlay.active .modal-content {
+           transform: translateY(0);
+       }
+
+       .modal-header {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           margin-bottom: 20px;
+           padding-bottom: 15px;
+           border-bottom: 1px solid rgba(232, 211, 153, 0.3);
+       }
+
+       .modal-title {
+           font-family: 'Playfair Display', serif;
+           font-size: 1.5rem;
+           color: var(--gold);
+       }
+
+       .close-btn {
+           background: none;
+           border: none;
+           color: var(--gold);
+           font-size: 1.8rem;
+           cursor: pointer;
+           padding: 0;
+           width: 40px;
+           height: 40px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           border-radius: 50%;
+           transition: background 0.2s;
+       }
+
+       .close-btn:hover {
+           background-color: rgba(232, 211, 153, 0.1);
+       }
+
+       /* Cart Items in Modal */
+       .cart-items {
+           margin-bottom: 20px;
+       }
+
+       .cart-item {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           padding: 12px 0;
+           border-bottom: 1px solid rgba(232, 211, 153, 0.1);
+       }
+
+       .cart-item-name {
+           font-size: 1rem;
+           color: var(--cream);
+       }
+
+       .cart-item-price {
+           font-weight: 700;
+           color: var(--gold);
+       }
+
+       .cart-total {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           padding: 15px 0;
+           margin-bottom: 20px;
+           border-top: 2px solid var(--gold);
+           font-size: 1.2rem;
+           font-weight: 700;
+       }
+
+       .cart-total-label {
+           color: var(--cream);
+       }
+
+       .cart-total-amount {
+           color: var(--gold);
+           font-size: 1.4rem;
+       }
+
+       .empty-cart {
+           text-align: center;
+           padding: 40px 20px;
+           color: rgba(244, 244, 244, 0.6);
+           font-style: italic;
+       }
+
+       /* Form Styles */
+       .checkout-form {
+           display: flex;
+           flex-direction: column;
+           gap: 15px;
+       }
+
+       .form-group {
+           display: flex;
+           flex-direction: column;
+           gap: 5px;
+       }
+
+       .form-label {
+           font-size: 0.9rem;
+           color: var(--gold);
+           font-weight: 700;
+           text-transform: uppercase;
+           letter-spacing: 1px;
+       }
+
+       .form-input {
+           padding: 15px;
+           border: 1px solid rgba(232, 211, 153, 0.3);
+           border-radius: 10px;
+           background-color: rgba(17, 87, 66, 0.5);
+           color: var(--cream);
+           font-family: 'Lato', sans-serif;
+           font-size: 1rem;
+           transition: border-color 0.2s;
+       }
+
+       .form-input:focus {
+           outline: none;
+           border-color: var(--gold);
+       }
+
+       .form-input::placeholder {
+           color: rgba(244, 244, 244, 0.4);
+       }
+
+       .whatsapp-btn {
+           margin-top: 10px;
+           padding: 18px;
+           background-color: #25D366;
+           color: white;
+           border: none;
+           border-radius: 12px;
+           font-size: 1.1rem;
+           font-weight: 700;
+           cursor: pointer;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           gap: 10px;
+           transition: all 0.2s ease;
+           text-transform: uppercase;
+           letter-spacing: 1px;
+           touch-action: manipulation;
+       }
+
+       .whatsapp-btn:hover {
+           transform: translateY(-2px);
+           box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+       }
+
+       .whatsapp-btn:active {
+           transform: translateY(0);
+       }
+
+       .whatsapp-btn:disabled {
+           background-color: #666;
+           cursor: not-allowed;
+           transform: none;
+       }
+
+       /* Responsive */
+       @media (max-width: 380px) {
+           .banner-title {
+               font-size: 1.5rem;
+           }
+           
+           .banner-image {
+               width: 60px;
+               height: 60px;
+           }
+
+           .cart-fab {
+               padding: 12px 20px;
+               font-size: 0.9rem;
+           }
+       }
+
+       /* Animations */
+       @keyframes slideIn {
+           from {
+               opacity: 0;
+               transform: translateY(20px);
+           }
+           to {
+               opacity: 1;
+               transform: translateY(0);
+           }
+       }
+
+       .menu-item {
+           animation: slideIn 0.3s ease forwards;
+       }
+   </style>
+</head>
+<body>
+   <!-- Header -->
+   <header class="header">
+       <img src="https://res.cloudinary.com/dktworpi8/image/upload/v1774726753/ji0m42avzrgokppwbaqv.jpg" alt="Brand Logo" class="logo">
+   </header>
+
+   <!-- Menu Banner -->
+   <div class="menu-banner">
+       <img src="https://res.cloudinary.com/dktworpi8/image/upload/v1774727156/nz5q1rnevrrhgcoxygoq.jpg" alt="Decorative" class="banner-image">
+       <h1 class="banner-title">Menu List</h1>
+       <img src="https://res.cloudinary.com/dktworpi8/image/upload/v1774727115/ovmrgz077dv35zyrajma.jpg" alt="Decorative" class="banner-image">
+   </div>
+
+   <!-- Sticky Category Navigation -->
+   <div class="nav-container">
+       <nav class="category-nav">
+           <button class="nav-btn active" onclick="scrollToSection('main-menu')">Main Menu</button>
+           <button class="nav-btn" onclick="scrollToSection('soups')">Soups</button>
+           <button class="nav-btn" onclick="scrollToSection('sides')">Side</button>
+           <button class="nav-btn" onclick="scrollToSection('protein')">Protein</button>
+       </nav>
+   </div>
+
+   <!-- Menu Sections -->
+   <main>
+       <!-- Main Menu Section -->
+       <section id="main-menu" class="menu-section">
+           <h2 class="section-title">Main Menu</h2>
+           <div class="menu-list">
+               <div class="menu-item" data-name="Asun Pasta" data-price="4500">
+                   <div class="item-info">
+                       <h3 class="item-name">Asun Pasta</h3>
+                       <p class="item-desc">Spicy grilled goat meat tossed with perfectly cooked pasta in a rich herb sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦4,500</span>
+                       <button class="add-btn" onclick="addToCart('Asun Pasta', 4500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Stir Fry Pasta" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Stir Fry Pasta</h3>
+                       <p class="item-desc">Fresh vegetables and pasta stir-fried in a savory sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Stir Fry Pasta', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Jambalaya Pasta" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Jambalaya Pasta</h3>
+                       <p class="item-desc">Cajun-inspired pasta with smoked sausages and spices.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Jambalaya Pasta', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Native Pasta" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Native Pasta</h3>
+                       <p class="item-desc">Pasta cooked with traditional native spices and palm oil.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Native Pasta', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Seafood Pasta" data-price="7500">
+                   <div class="item-info">
+                       <h3 class="item-name">Seafood Pasta</h3>
+                       <p class="item-desc">Fresh prawns, calamari, and mussels in a creamy garlic parmesan sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦7,500</span>
+                       <button class="add-btn" onclick="addToCart('Seafood Pasta', 7500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Alfredo Pasta" data-price="7500">
+                   <div class="item-info">
+                       <h3 class="item-name">Alfredo Pasta</h3>
+                       <p class="item-desc">Rich and creamy Alfredo sauce with grilled chicken.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦7,500</span>
+                       <button class="add-btn" onclick="addToCart('Alfredo Pasta', 7500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="White Pasta" data-price="2000">
+                   <div class="item-info">
+                       <h3 class="item-name">White Pasta</h3>
+                       <p class="item-desc">Simple and elegant pasta in a light cream sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,000</span>
+                       <button class="add-btn" onclick="addToCart('White Pasta', 2000)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Singapore Noodles" data-price="4800">
+                   <div class="item-info">
+                       <h3 class="item-name">Singapore Noodles</h3>
+                       <p class="item-desc">Curry-flavored rice noodles with shrimp and vegetables.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦4,800</span>
+                       <button class="add-btn" onclick="addToCart('Singapore Noodles', 4800)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Spicy Indomie" data-price="5000">
+                   <div class="item-info">
+                       <h3 class="item-name">Spicy Indomie</h3>
+                       <p class="item-desc">Gourmet instant noodles with special spices and toppings.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦5,000</span>
+                       <button class="add-btn" onclick="addToCart('Spicy Indomie', 5000)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Native Rice" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Native Rice</h3>
+                       <p class="item-desc">Rice cooked with native leaves and traditional spices.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Native Rice', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Smoky Jollof Rice" data-price="2700">
+                   <div class="item-info">
+                       <h3 class="item-name">Smoky Jollof Rice</h3>
+                       <p class="item-desc">Classic party jollof with authentic smoky flavor.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,700</span>
+                       <button class="add-btn" onclick="addToCart('Smoky Jollof Rice', 2700)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Special Smoky Jollof" data-price="4500">
+                   <div class="item-info">
+                       <h3 class="item-name">Special Smoky Jollof</h3>
+                       <p class="item-desc">Premium party-style jollof with tender chicken and extras.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦4,500</span>
+                       <button class="add-btn" onclick="addToCart('Special Smoky Jollof', 4500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Coconut Rice" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Coconut Rice</h3>
+                       <p class="item-desc">Fragrant rice cooked in rich coconut milk.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Coconut Rice', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Asun Rice" data-price="4500">
+                   <div class="item-info">
+                       <h3 class="item-name">Asun Rice</h3>
+                       <p class="item-desc">Spicy grilled goat meat served with seasoned rice.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦4,500</span>
+                       <button class="add-btn" onclick="addToCart('Asun Rice', 4500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Fried Rice" data-price="3300">
+                   <div class="item-info">
+                       <h3 class="item-name">Fried Rice</h3>
+                       <p class="item-desc">Classic fried rice with mixed vegetables and protein.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,300</span>
+                       <button class="add-btn" onclick="addToCart('Fried Rice', 3300)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Jambalaya Rice" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Jambalaya Rice</h3>
+                       <p class="item-desc">Louisiana-style rice with sausage, chicken, and spices.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Jambalaya Rice', 3500)">+</button>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <!-- Soups Section -->
+       <section id="soups" class="menu-section">
+           <h2 class="section-title">Soups</h2>
+           <div class="menu-list">
+               <div class="menu-item" data-name="Efo Riro" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Efo Riro</h3>
+                       <p class="item-desc">Traditional Yoruba vegetable soup with assorted meat.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Efo Riro', 2500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Afang" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Afang</h3>
+                       <p class="item-desc">Nutritious Efik soup with afang leaves and waterleaf.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Afang', 2500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Edikikang" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Edikikang</h3>
+                       <p class="item-desc">Premium Calabar vegetable soup with seafood.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Edikikang', 2500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Oha" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Oha</h3>
+                       <p class="item-desc">Delicious Igbo soup made with oha leaves and cocoyam.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Oha', 2500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Fisherman" data-price="8500">
+                   <div class="item-info">
+                       <h3 class="item-name">Fisherman</h3>
+                       <p class="item-desc">Luxurious seafood soup with premium fish and prawns.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦8,500</span>
+                       <button class="add-btn" onclick="addToCart('Fisherman', 8500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Seafood Okro" data-price="8500">
+                   <div class="item-info">
+                       <h3 class="item-name">Seafood Okro</h3>
+                       <p class="item-desc">Draw soup with assorted seafood and spices.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦8,500</span>
+                       <button class="add-btn" onclick="addToCart('Seafood Okro', 8500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Pepper Soup" data-price="5000">
+                   <div class="item-info">
+                       <h3 class="item-name">Pepper Soup</h3>
+                       <p class="item-desc">Spicy aromatic soup with choice of protein.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦5,000</span>
+                       <button class="add-btn" onclick="addToCart('Pepper Soup', 5000)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Egusi" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Egusi</h3>
+                       <p class="item-desc">Classic melon seed soup with vegetables and meat.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Egusi', 2500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Ogbono" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Ogbono</h3>
+                       <p class="item-desc">Thick draw soup made from wild mango seeds.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Ogbono', 2500)">+</button>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <!-- Sides Section -->
+       <section id="sides" class="menu-section">
+           <h2 class="section-title">Sides</h2>
+           <div class="menu-list">
+               <div class="menu-item" data-name="Moimoi With Egg" data-price="1200">
+                   <div class="item-info">
+                       <h3 class="item-name">Moimoi With Egg</h3>
+                       <p class="item-desc">Steamed bean pudding with boiled egg center.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦1,200</span>
+                       <button class="add-btn" onclick="addToCart('Moimoi With Egg', 1200)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Moi Moi Titus Fish" data-price="1200">
+                   <div class="item-info">
+                       <h3 class="item-name">Moi Moi Titus Fish</h3>
+                       <p class="item-desc">Bean pudding with premium Titus fish flakes.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦1,200</span>
+                       <button class="add-btn" onclick="addToCart('Moi Moi Titus Fish', 1200)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Plantain" data-price="1000">
+                   <div class="item-info">
+                       <h3 class="item-name">Plantain</h3>
+                       <p class="item-desc">Sweet fried ripe plantain slices.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦1,000</span>
+                       <button class="add-btn" onclick="addToCart('Plantain', 1000)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Sweet Potato Fries" data-price="2000">
+                   <div class="item-info">
+                       <h3 class="item-name">Sweet Potato Fries</h3>
+                       <p class="item-desc">Crispy fried sweet potato sticks.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,000</span>
+                       <button class="add-btn" onclick="addToCart('Sweet Potato Fries', 2000)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Yam Fries" data-price="2000">
+                   <div class="item-info">
+                       <h3 class="item-name">Yam Fries</h3>
+                       <p class="item-desc">Golden crispy yam fries with dipping sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,000</span>
+                       <button class="add-btn" onclick="addToCart('Yam Fries', 2000)">+</button>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <!-- Protein Section -->
+       <section id="protein" class="menu-section">
+           <h2 class="section-title">Protein</h2>
+           <div class="menu-list">
+               <div class="menu-item" data-name="Croaker Fish" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Croaker Fish</h3>
+                       <p class="item-desc">Grilled or fried whole croaker fish with spices.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Croaker Fish', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Titus Fish" data-price="1800">
+                   <div class="item-info">
+                       <h3 class="item-name">Titus Fish</h3>
+                       <p class="item-desc">Grilled Titus fish with pepper sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦1,800</span>
+                       <button class="add-btn" onclick="addToCart('Titus Fish', 1800)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Asun" data-price="3500">
+                   <div class="item-info">
+                       <h3 class="item-name">Asun</h3>
+                       <p class="item-desc">Spicy grilled goat meat cuts.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦3,500</span>
+                       <button class="add-btn" onclick="addToCart('Asun', 3500)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Pepper Chicken" data-price="2200">
+                   <div class="item-info">
+                       <h3 class="item-name">Pepper Chicken</h3>
+                       <p class="item-desc">Spicy grilled chicken in pepper sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,200</span>
+                       <button class="add-btn" onclick="addToCart('Pepper Chicken', 2200)">+</button>
+                   </div>
+               </div>
+
+               <div class="menu-item" data-name="Pepper Turkey" data-price="2500">
+                   <div class="item-info">
+                       <h3 class="item-name">Pepper Turkey</h3>
+                       <p class="item-desc">Grilled turkey wings in spicy pepper sauce.</p>
+                   </div>
+                   <div class="item-action">
+                       <span class="item-price">₦2,500</span>
+                       <button class="add-btn" onclick="addToCart('Pepper Turkey', 2500)">+</button>
+                   </div>
+               </div>
+           </div>
+       </section>
+   </main>
+
+   <!-- Floating Cart Button -->
+   <button class="cart-fab hidden" id="cartFab" onclick="openModal()">
+       <span class="cart-icon">🛒</span>
+       <span id="cartText">0 | ₦0</span>
+   </button>
+
+   <!-- Checkout Modal -->
+   <div class="modal-overlay" id="checkoutModal">
+       <div class="modal-content">
+           <div class="modal-header">
+               <h2 class="modal-title">Your Order</h2>
+               <button class="close-btn" onclick="closeModal()">×</button>
+           </div>
+           
+           <div class="cart-items" id="cartItems">
+               <!-- Cart items will be inserted here -->
+           </div>
+           
+           <div class="cart-total" id="cartTotal" style="display: none;">
+               <span class="cart-total-label">Total</span>
+               <span class="cart-total-amount" id="totalAmount">₦0</span>
+           </div>
+
+           <form class="checkout-form" id="checkoutForm" onsubmit="placeOrder(event)">
+               <div class="form-group">
+                   <label class="form-label">Full Name</label>
+                   <input type="text" class="form-input" id="customerName" placeholder="Enter your full name" required>
+               </div>
+               
+               <div class="form-group">
+                   <label class="form-label">Phone Number</label>
+                   <input type="tel" class="form-input" id="customerPhone" placeholder="Enter your phone number" required>
+               </div>
+               
+               <div class="form-group">
+                   <label class="form-label">Delivery Address</label>
+                   <input type="text" class="form-input" id="customerAddress" placeholder="Enter delivery address" required>
+               </div>
+               
+               <button type="submit" class="whatsapp-btn" id="placeOrderBtn">
+                   <span>📱</span>
+                   <span>Place Order via WhatsApp</span>
+               </button>
+           </form>
+       </div>
+   </div>
+
+   <script>
+       // Cart State
+       let cart = [];
+       
+       // DOM Elements
+       const cartFab = document.getElementById('cartFab');
+       const cartText = document.getElementById('cartText');
+       const checkoutModal = document.getElementById('checkoutModal');
+       const cartItems = document.getElementById('cartItems');
+       const cartTotal = document.getElementById('cartTotal');
+       const totalAmount = document.getElementById('totalAmount');
+       const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+       // Add to Cart Function
+       function addToCart(name, price) {
+           cart.push({ name, price });
+           updateCartUI();
+           
+           // Visual feedback
+           cartFab.style.transform = 'scale(1.1)';
+           setTimeout(() => {
+               cartFab.style.transform = 'scale(1)';
+           }, 150);
+       }
+
+       // Update Cart UI
+       function updateCartUI() {
+           const itemCount = cart.length;
+           const total = cart.reduce((sum, item) => sum + item.price, 0);
+           
+           if (itemCount > 0) {
+               cartFab.classList.remove('hidden');
+               cartText.textContent = `${itemCount} | ₦${total.toLocaleString()}`;
+           } else {
+               cartFab.classList.add('hidden');
+           }
+       }
+
+       // Open Modal
+       function openModal() {
+           renderCartItems();
+           checkoutModal.classList.add('active');
+           document.body.style.overflow = 'hidden';
+       }
+
+       // Close Modal
+       function closeModal() {
+           checkoutModal.classList.remove('active');
+           document.body.style.overflow = '';
+       }
+
+       // Render Cart Items
+       function renderCartItems() {
+           if (cart.length === 0) {
+               cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+               cartTotal.style.display = 'none';
+               placeOrderBtn.disabled = true;
+               return;
+           }
+
+           const itemCounts = {};
+           cart.forEach(item => {
+               if (itemCounts[item.name]) {
+                   itemCounts[item.name].count++;
+                   itemCounts[item.name].total += item.price;
+               } else {
+                   itemCounts[item.name] = {
+                       price: item.price,
+                       count: 1,
+                       total: item.price
+                   };
+               }
+           });
+
+           let html = '';
+           for (const [name, data] of Object.entries(itemCounts)) {
+               html += `
+                   <div class="cart-item">
+                       <div>
+                           <div class="cart-item-name">${name} ${data.count > 1 ? `<span style="color: var(--gold)">×${data.count}</span>` : ''}</div>
+                       </div>
+                       <div class="cart-item-price">₦${data.total.toLocaleString()}</div>
+                   </div>
+               `;
+           }
+
+           cartItems.innerHTML = html;
+           
+           const total = cart.reduce((sum, item) => sum + item.price, 0);
+           totalAmount.textContent = `₦${total.toLocaleString()}`;
+           cartTotal.style.display = 'flex';
+           placeOrderBtn.disabled = false;
+       }
+
+       // Place Order via WhatsApp
+       function placeOrder(event) {
+           event.preventDefault();
+           
+           const name = document.getElementById('customerName').value.trim();
+           const phone = document.getElementById('customerPhone').value.trim();
+           const address = document.getElementById('customerAddress').value.trim();
+           
+           if (!name || !phone || !address) return;
+           
+           // Format order message
+           const itemCounts = {};
+           cart.forEach(item => {
+               if (itemCounts[item.name]) {
+                   itemCounts[item.name].count++;
+                   itemCounts[item.name].total += item.price;
+               } else {
+                   itemCounts[item.name] = {
+                       price: item.price,
+                       count: 1,
+                       total: item.price
+                   };
+               }
+           });
+           
+           let message = `*NEW ORDER*%0A%0A`;
+           message += `*Customer:* ${name}%0A`;
+           message += `*Phone:* ${phone}%0A`;
+           message += `*Address:* ${address}%0A%0A`;
+           message += `*Order Items:*%0A`;
+           
+           for (const [itemName, data] of Object.entries(itemCounts)) {
+               message += `• ${itemName}`;
+               if (data.count > 1) message += ` (x${data.count})`;
+               message += ` - ₦${data.total.toLocaleString()}%0A`;
+           }
+           
+           const total = cart.reduce((sum, item) => sum + item.price, 0);
+           message += `%0A*Total: ₦${total.toLocaleString()}*`;
+           
+           // Open WhatsApp
+           const whatsappUrl = `https://wa.me/2348032958122?text=${message}`;
+           window.open(whatsappUrl, '_blank');
+           
+           // Clear cart and close modal
+           cart = [];
+           updateCartUI();
+           closeModal();
+           document.getElementById('checkoutForm').reset();
+       }
+
+       // Scroll to Section
+       function scrollToSection(sectionId) {
+           const section = document.getElementById(sectionId);
+           if (section) {
+               section.scrollIntoView({ behavior: 'smooth' });
+               
+               // Update active nav button
+               document.querySelectorAll('.nav-btn').forEach(btn => {
+                   btn.classList.remove('active');
+               });
+               event.target.classList.add('active');
+           }
+       }
+
+       // Close modal on overlay click
+       checkoutModal.addEventListener('click', (e) => {
+           if (e.target === checkoutModal) {
+               closeModal();
+           }
+       });
+
+       // Handle escape key
+       document.addEventListener('keydown', (e) => {
+           if (e.key === 'Escape' && checkoutModal.classList.contains('active')) {
+               closeModal();
+           }
+       });
+   </script>
+</body>
+</html>
